@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MeshCore Config Generator</title>
+  <link rel="stylesheet" href="css/channel-endec.css">
+  <link rel="stylesheet" href="css/meshcore-config.css">
+</head>
+<body>
+  <h1>MeshCore Config Generator</h1>
+  <p class="back-link"><a href="index.html">&laquo; back to skunk works</a></p>
+
+  <section class="panel">
+    <h2>Devices</h2>
+    <table class="form-table mc-table">
+      <tr>
+        <td class="mc-label">Device names<br><small>comma-separated; one name = one config; several also get each other as contacts</small></td>
+        <td><input type="text" id="deviceNames" placeholder="John, Jane, JD01" autocomplete="off" spellcheck="false"></td>
+      </tr>
+    </table>
+    <div id="nameStatus" class="status"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Import existing contacts <small>(optional)</small></h2>
+    <p class="hint">Pick one or more configs or contacts files. Their contacts (and each config's owner) land in the list below and go into every new config; their channels are copied into the channel table. Private keys are ignored. You can also add contacts by hand, or remove any with the &times;.</p>
+    <div class="submit-row channel-controls">
+      <input type="file" id="importFile" accept=".json,application/json" multiple>
+      <button type="button" id="clearImportBtn" hidden>Clear import</button>
+    </div>
+    <div id="importStatus" class="status"></div>
+    <div class="table-scroll">
+      <table class="form-table channel-table">
+        <thead>
+          <tr><th>Name</th><th>Type</th><th>Public key (hex)</th><th>Del</th></tr>
+        </thead>
+        <tbody id="contactRows"></tbody>
+      </table>
+    </div>
+    <div class="submit-row channel-controls">
+      <button type="button" id="addContactBtn">+ Add Contact</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Channels</h2>
+    <p class="hint" id="chanHint">Added to every exported config. Secrets are 16 random bytes (32 hex chars); paste your own to join an existing channel. A name starting with # is a hashtag channel: its secret is derived from the name (first 16 bytes of SHA-256, hashed exactly as typed, case included) and can't be edited.</p>
+    <div class="table-scroll">
+      <table class="form-table channel-table">
+        <thead>
+          <tr><th>Name</th><th>Secret (hex)</th><th>New secret</th><th>Del</th></tr>
+        </thead>
+        <tbody id="channelRows"></tbody>
+      </table>
+    </div>
+    <div class="submit-row channel-controls">
+      <button type="button" id="addChannelBtn">+ Add Channel</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Privacy</h2>
+    <label class="lock-row"><input type="checkbox" id="lockdown"> Lock down everything</label>
+    <div class="lock-grid">
+      <label><input type="checkbox" class="lock-opt" id="optManual"> Manual add contacts</label>
+      <label><input type="checkbox" class="lock-opt" id="optNoChat"> Disable auto-add chat</label>
+      <label><input type="checkbox" class="lock-opt" id="optNoRepeater"> Disable auto-add repeaters</label>
+      <label><input type="checkbox" class="lock-opt" id="optNoRoom"> Disable auto-add room servers</label>
+      <label><input type="checkbox" class="lock-opt" id="optNoSensor"> Disable auto-add sensors</label>
+      <label><input type="checkbox" class="lock-opt" id="optNoOverwrite"> Disable overwrite oldest</label>
+    </div>
+    <p class="hint lock-desc">Radio is fixed to the USA/Canada preset: 910.525 MHz, 62.5 kHz bandwidth, SF7, CR5, 22 dBm. Advert location policy is always 0 (no location in adverts) and auto-add max hops is 0.
+    Checked boxes are the restrictive setting. With all of them checked, a device only knows the contacts in its config. Importing a config fills these boxes from it.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Generate</h2>
+    <label class="lock-row small"><input type="checkbox" id="exportContacts"> Also export a contacts file (the contacts listed above + the new devices), for updating devices that already exist</label>
+    <div class="submit-row">
+      <button type="button" id="generateBtn">Generate &amp; Download</button>
+    </div>
+    <div id="genStatus" class="status"></div>
+    <div id="results" class="results" hidden>
+      <div class="submit-row channel-controls">
+        <button type="button" id="zipBtn">Download all (.zip)</button>
+        <button type="button" id="contactsBtn" hidden>Download contacts file</button>
+      </div>
+      <div class="table-scroll">
+        <table class="form-table channel-table">
+          <thead><tr><th>Name</th><th>Public key</th><th>Config</th></tr></thead>
+          <tbody id="resultRows"></tbody>
+        </table>
+      </div>
+      <p class="hint">New keys are generated every time you press Generate. Private keys never leave this page &mdash; nothing is uploaded.</p>
+    </div>
+  </section>
+
+  <script src="js/meshcore-core.js"></script>
+  <script src="js/meshcore-config.js"></script>
+</body>
+</html>
