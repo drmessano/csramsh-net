@@ -58,3 +58,47 @@ table.channel-table input.contact-name { width: 24ch; border: 1px solid #00FF00;
 table.channel-table input.contact-key { width: 66ch; border: 1px solid #00FF00; }
 table.channel-table select.contact-type { border: 1px solid #00FF00; }
 table.channel-table input.chan-secret:read-only { color: #007700; background-color: #001100; }
+
+/* ---------- Responsive ----------
+   channel-endec.css hard-codes 1130px widths for desktop. Below that, let panels
+   fill the screen, and below 700px turn table rows into stacked cards. */
+@media (max-width: 1200px) {
+  body { padding: 10px; }
+  .panel, .back-link, .output-block { width: auto; max-width: 1172px; align-self: stretch; box-sizing: border-box; }
+  .panel { padding: 12px; }
+  table.form-table { width: 100%; }
+  table.mc-table td.mc-label { width: 30%; }
+  .lock-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 700px) {
+  h1 { font-size: 1.5em; }
+  .panel { padding: 10px; }
+
+  /* Devices table: label above the input */
+  table.mc-table, table.mc-table tbody, table.mc-table tr, table.mc-table td { display: block; width: 100%; box-sizing: border-box; }
+  table.mc-table td.mc-label { width: 100%; text-align: left; border-bottom: none; }
+  table.mc-table input[type="text"] { width: 100%; }
+
+  /* Channel / contact / result tables: each row becomes a card */
+  table.channel-table, table.channel-table tbody, table.channel-table tr, table.channel-table td { display: block; width: 100%; box-sizing: border-box; }
+  table.channel-table thead { display: none; }
+  table.channel-table tr { border: 1px solid #00FF00; margin-bottom: 10px; padding: 4px; }
+  table.channel-table td { border: none; padding: 4px; text-align: left; white-space: normal; }
+  table.channel-table input[type="text"],
+  table.channel-table select { width: 100%; box-sizing: border-box; text-align: left; border: 1px solid #00FF00; padding: 6px; }
+  table.channel-table input.chan-name, table.channel-table input.chan-secret,
+  table.channel-table input.contact-name, table.channel-table input.contact-key { width: 100%; }
+  table.channel-table td.pubkey { border: none; font-size: 0.8em; }
+  table.channel-table td button { width: 100%; padding: 8px; }
+
+  /* Radio/privacy grids */
+  .lock-grid { grid-template-columns: 1fr; }
+  table.mc-grid, table.mc-grid tbody, table.mc-grid tr, table.mc-grid td { display: block; width: 100%; }
+
+  .channel-controls { flex-direction: column; align-items: stretch; }
+  .channel-controls button, .channel-controls input[type="file"] { width: 100%; box-sizing: border-box; }
+  table.channel-table input.contact-key, table.channel-table input.chan-secret { font-size: 0.72em; }
+  .status { word-break: break-word; }
+  button { padding: 10px 12px; }
+}
