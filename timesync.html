@@ -98,7 +98,9 @@ timesync                   (check: "Stratum" or "freewheeling")</pre>
           with their stratum, and has a <strong>Time nodes</strong> filter on the Nodes page.</li>
       <li>The API lists them: <code>/api/nodes?time=source</code>, <code>relay</code> or <code>any</code>.</li>
       <li>A node gets its badge the next time an observer hears its advert.</li>
-      <li>Build it from the fork's source; the official CoreScope images do not include this.</li>
+      <li>Pull the image (amd64 and arm64): <code>docker pull ghcr.io/drmessano/corescope:edge</code></li>
+      <li>Already running CoreScope in Docker? Change the image and keep your volumes.
+          The official CoreScope images do not include this.</li>
     </ul>
     <p><a href="https://github.com/drmessano/CoreScope">Source</a></p>
   </section>
