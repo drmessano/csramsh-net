@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MeshCore Time Sync Projects - CSRA Msh Skunk Works</title>
+  <link rel="stylesheet" href="css/skunkworks.css">
+  <style>
+    .page { max-width: 1000px; width: 100%; }
+    .page .window { min-height: 0; box-sizing: border-box; overflow-wrap: break-word; }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.2rem; margin: 0 0 0.5rem; }
+    p, li { font-size: 1rem; line-height: 1.5; }
+    ul { padding-left: 1.2rem; }
+    a { text-decoration: underline; }
+    pre { background: #111; padding: 0.8rem; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>MeshCore Time Sync Projects</h1>
+    <p><a href="index.html">&laquo; back to skunk works</a></p>
+    <p>Keeping MeshCore nodes' clocks right over LoRa, without the internet at every node.
+       These are our own unofficial builds, not releases of the MeshCore or openHop projects.</p>
+    <p><strong>Experimental:</strong> the code builds and passes its automated tests,
+       but treat it as untested on real radios.</p>
+
+    <section class="window">
+      <h2>How time sync works</h2>
+      <ul>
+        <li><strong>Source:</strong> a node with GPS, NTP or a time fed to it. It marks its adverts (stratum 1).</li>
+        <li><strong>Relay:</strong> follows a trusted node and passes the time one hop further.</li>
+        <li><strong>Listener:</strong> follows a trusted node and passes nothing on (the default).</li>
+      </ul>
+      <p>Nodes only take time from a node they trust and hear directly (zero-hop).
+         Nobody is trusted until you say so. Companion radios do not take part.</p>
+      <pre>set timesync.trust &lt;public key of the node one hop closer to the source&gt;
+set timesync.relay on      (relays only)
+timesync                   (check: "Stratum" or "freewheeling")</pre>
+      <p>A node's own time source is picked in the order GPS, NTP, then fed time.
+         <a href="https://drmessano.github.io/MeshCore/docs/timesync/">Full Time Sync documentation</a></p>
+    </section>
+
+    <section class="window">
+      <h2>Firmware: MeshCore with time sync</h2>
+      <ul>
+        <li>Repeater, room server and sensor firmware with time sync built in. Releases cover repeaters and room servers.</li>
+        <li>ESP32 room servers can get the time from NTP over Wi-Fi: <code>set wifi.ssid</code> and <code>set wifi.pwd</code>.</li>
+        <li>Current release: <code>v1.19.0.ts3</code>.</li>
+      </ul>
+      <p><a href="https://github.com/drmessano/MeshCore">Source</a> &middot;
+         <a href="https://github.com/drmessano/MeshCore/releases">Releases</a></p>
+    </section>
+
+    <section class="window">
+      <h2>Firmware: MQTT observer + room server + time sync</h2>
+      <ul>
+        <li>One ESP32 device that is an MQTT observer, a room server and a time source.</li>
+        <li>Updates itself from our own builds with <code>ota update</code>.</li>
+      </ul>
+      <p><a href="https://drmessano.github.io/MeshCore/docs/observer_install/">Install guide</a> &middot;
+         <a href="https://github.com/drmessano/MeshCore/tree/observer-timesync">Source</a></p>
+    </section>
+
+    <section class="window">
+      <h2>Web flasher and docs</h2>
+      <p>Flash either firmware from the browser. ESP32 and nRF52 boards flash directly (use Chrome or Edge);
+         others are download only.</p>
+      <p><a href="https://drmessano.github.io/MeshCore/">Web flasher</a> &middot;
+         <a href="https://drmessano.github.io/MeshCore/docs/">Documentation</a></p>
+    </section>
+
+    <section class="window">
+      <h2>meshcore-timesync library and time feeder</h2>
+      <ul>
+        <li>The time sync code, as a library for MeshCore firmware.</li>
+        <li><code>timesync_feed.py</code> sets a USB-connected node's clock from NMEA over serial
+            (a GPS receiver or clock) or from NTP.</li>
+      </ul>
+      <p><a href="https://github.com/drmessano/meshcore-timesync">Library</a> &middot;
+         <a href="https://drmessano.github.io/MeshCore/docs/timesync/#feeding-a-source-from-a-computer">Feeder guide</a></p>
+    </section>
+
+    <section class="window">
+      <h2>openHop Repeater as a time source</h2>
+      <ul>
+        <li>A fork of openHop Repeater (Python, Linux) that marks its adverts as a time source
+            while the host clock is synchronised.</li>
+        <li>Off by default: <code>set timesync on</code>. It never changes the host clock and does not follow other nodes.</li>
+      </ul>
+      <p><a href="https://github.com/drmessano/openhop_repeater">Source</a> &middot;
+         <a href="https://github.com/drmessano/openhop_repeater/blob/main/docs/timesync.md">Setup</a></p>
+    </section>
+
+    <section class="window">
+      <h2>Credit where due</h2>
+      <p>Built on <a href="https://github.com/meshcore-dev/MeshCore">MeshCore</a>,
+         the original <a href="https://git.moe.engineer/meshcore-dev/meshcore-timesync">meshcore-timesync</a>,
+         agessaman's <a href="https://github.com/agessaman/MeshCore/tree/observer-firmware">observer firmware</a>,
+         the <a href="https://github.com/meshcore-dev/flasher.meshcore.io">MeshCore web flasher</a> and
+         <a href="https://github.com/openhop-dev/openhop_repeater">openHop Repeater</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 CSRA Mesh Skunk Works
+  </footer>
+</body>
+</html>
