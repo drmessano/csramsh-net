@@ -92,12 +92,25 @@ timesync                   (check: "Stratum" or "freewheeling")</pre>
   </section>
 
   <section class="panel">
+    <h2>CoreScope: see the time sources</h2>
+    <ul>
+      <li>A fork of CoreScope that badges nodes as <strong>Time source</strong> or <strong>Time relay</strong>,
+          with their stratum, and has a <strong>Time nodes</strong> filter on the Nodes page.</li>
+      <li>The API lists them: <code>/api/nodes?time=source</code>, <code>relay</code> or <code>any</code>.</li>
+      <li>A node gets its badge the next time an observer hears its advert.</li>
+      <li>Build it from the fork's source; the official CoreScope images do not include this.</li>
+    </ul>
+    <p><a href="https://github.com/drmessano/CoreScope">Source</a></p>
+  </section>
+
+  <section class="panel">
     <h2>Credit where due</h2>
     <p>Built on <a href="https://github.com/meshcore-dev/MeshCore">MeshCore</a>,
        the original <a href="https://git.moe.engineer/meshcore-dev/meshcore-timesync">meshcore-timesync</a>,
        agessaman's <a href="https://github.com/agessaman/MeshCore/tree/observer-firmware">observer firmware</a>,
-       the <a href="https://github.com/meshcore-dev/flasher.meshcore.io">MeshCore web flasher</a> and
-       <a href="https://github.com/openhop-dev/openhop_repeater">openHop Repeater</a>.</p>
+       the <a href="https://github.com/meshcore-dev/flasher.meshcore.io">MeshCore web flasher</a>,
+       <a href="https://github.com/openhop-dev/openhop_repeater">openHop Repeater</a> and
+       <a href="https://github.com/Kpa-clawbot/CoreScope">CoreScope</a>.</p>
   </section>
 </body>
 </html>
