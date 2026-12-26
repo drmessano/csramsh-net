@@ -33,6 +33,15 @@
     </ul>
     <p>Nodes only take time from a node they trust and hear directly (zero-hop).
        Nobody is trusted until you say so. Companion radios do not take part.</p>
+    <p><strong>Get the public key from CoreScope:</strong></p>
+    <ol>
+      <li>Open the <a href="https://corescope.csramsh.net/#/timesync">Time Sync page</a>.</li>
+      <li>Find the node one hop closer to the source. The list shows each node's stratum and when it was last heard.</li>
+      <li>Press <strong>Copy</strong> next to its public key.</li>
+      <li>On the node that will follow it, paste the key after <code>set timesync.trust</code>.
+          For more than one (up to 8), separate the keys with commas.</li>
+    </ol>
+    <p>Pick a node yours can hear directly. CoreScope listing it does not mean your node is in range.</p>
     <pre>set timesync.trust &lt;public key of the node one hop closer to the source&gt;
 set timesync.relay on      (relays only)
 timesync                   (check: "Stratum" or "freewheeling")</pre>
@@ -94,6 +103,8 @@ timesync                   (check: "Stratum" or "freewheeling")</pre>
   <section class="panel">
     <h2>CoreScope: see the time sources</h2>
     <ul>
+      <li>Ours is at <a href="https://corescope.csramsh.net/#/timesync">corescope.csramsh.net</a>. Its <strong>Time Sync</strong> page
+          lists time nodes with filters, stratum, last update, public key and clock offset.</li>
       <li>A fork of CoreScope that badges nodes as <strong>Time source</strong> or <strong>Time relay</strong>,
           with their stratum, and has a <strong>Time nodes</strong> filter on the Nodes page.</li>
       <li>The API lists them: <code>/api/nodes?time=source</code>, <code>relay</code> or <code>any</code>.</li>
