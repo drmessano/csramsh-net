@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>No-Nonsense Mesh Antenna Basics - CSRA Msh Skunk Works</title>
+  <link rel="stylesheet" href="css/channel-endec.css">
+  <style>
+    /* the shared panels are 1130px wide; let them shrink on small screens */
+    .back-link, .panel { width: 1130px; max-width: 100%; box-sizing: border-box; }
+    .panel { overflow-wrap: break-word; }
+    .intro { text-align: center; max-width: 1130px; }
+    p { line-height: 1.5; }
+    a { color: #00FF00; }
+    .scroll { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #1a8a1a; padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; }
+    svg { display: block; width: 100%; min-width: 600px; max-width: 760px; margin: 0 auto; }
+    svg text { fill: #33ff33; font-size: 13px; text-anchor: middle; }
+    svg text.dim { fill: #1a8a1a; font-size: 11px; }
+    @media (max-width: 600px) {
+      body { padding: 8px; }
+      .panel { padding: 10px; }
+      th, td { padding: 0.3rem; font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <h1>No-Nonsense Mesh Antenna Basics</h1>
+  <p class="back-link"><a href="index.html">&laquo; back to skunk works</a></p>
+
+  <p class="intro"><strong>A good rubber duck is a true half-wave. A good base antenna is a half-wave or a phased stack of them.</strong>
+     Anything shorter is compromised: it gives up range for size or price.</p>
+  <p class="intro">All lengths here are for the US 915 MHz band, where a full wave is 12.9 inches,
+     a half wave is 6.4 inches and a quarter wave is 3.2 inches.</p>
+
+  <section class="panel">
+    <h2>Rubber duck</h2>
+    <p>This is the antenna that screws onto the node. <strong>If it is under about 6 inches long, it is compromised.</strong>
+       It is too short to hold a full-size half-wave.</p>
+    <div class="scroll"><table>
+      <tr><th>Rubber duck</th><th>Overall length</th><th>Verdict</th><th>Why</th></tr>
+      <tr><td>Stubby</td><td>Under 3 in</td><td>Worst</td><td>Loaded to fit, and half the antenna is missing</td></tr>
+      <tr><td>Quarter-wave</td><td>About 3.5 to 5 in</td><td>Wrong for a node</td><td>Half the antenna is missing</td></tr>
+      <tr><td>Half-wave</td><td>About 6.5 to 8 in</td><td>Good</td><td>Both halves are inside the antenna</td></tr>
+    </table></div>
+    <p><strong>A quarter-wave is the wrong antenna for a node.</strong> It is half an antenna. The other half is a ground plane,
+       and a node does not have one. The circuit board and battery are not a substitute, so tuning and pattern are left to chance.
+       No brand or price fixes that.</p>
+    <p><strong>A stubby is worse.</strong> A coil makes the short element resonate at 915 MHz. That costs efficiency, bandwidth or both.</p>
+    <p><strong>The gain limit is about 2 dBi.</strong> That is all a single half-wave can do. A 7-inch rubber duck sold as
+       5 or 10 dBi has a false gain claim, even if the antenna itself is decent.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Base antenna</h2>
+    <p>This is the fixed antenna on a mast, roof or tower, usually in a fiberglass tube.
+       <strong>Its length has to support its gain claim.</strong> The tube hides the design, so the listing has to explain it.</p>
+    <div class="scroll"><table>
+      <tr><th>Base antenna</th><th>Verdict</th><th>Why</th></tr>
+      <tr><td>Single half-wave, sold as about 2 dBi</td><td>Good</td><td>Honest, with a wide vertical beam</td></tr>
+      <tr><td>Phased collinear, gain fits the length</td><td>Good</td><td>Stacked half-waves working together</td></tr>
+      <tr><td>Gain claim too high for the length</td><td>Compromised or mislabeled</td><td>The physics does not allow it</td></tr>
+      <tr><td>Long tube with no stated design</td><td>Suspect</td><td>It may hold one short element, or sections that are not in phase</td></tr>
+    </table></div>
+  </section>
+
+  <section class="panel">
+    <h2>Base antennas: stacked half-waves versus gain</h2>
+    <p>More half-waves mean more gain, but the return shrinks. Going from one to two adds 1.7 dB.
+       After that, each doubling adds a little under 3 dB and doubles the length.</p>
+    <h3>Best-case gain at the horizon, dBi</h3>
+    <div class="scroll"><svg viewBox="0 60 760 310" role="img" aria-label="Best-case gain in dBi against number of stacked half-waves, from 2.2 dBi for one to 10.2 dBi for ten">
+      <line x1="40" x2="730" y1="290" y2="290" stroke="#1a8a1a"/>
+      <polyline points="60,249 132,217 204,188 277,167 349,150 421,136 566,113 710,95" fill="none" stroke="#1a8a1a" stroke-width="2"/>
+      <circle cx="60" cy="249" r="6" fill="#33ff33"/>
+      <text x="60" y="236">2.1</text>
+      <text x="60" y="312">1</text>
+      <text x="60" y="330" class="dim">6 in</text>
+      <circle cx="132" cy="217" r="6" fill="#33ff33"/>
+      <text x="132" y="204">3.8</text>
+      <text x="132" y="312">2</text>
+      <text x="132" y="330" class="dim">13 in</text>
+      <circle cx="204" cy="188" r="4" fill="#1a8a1a"/>
+      <text x="204" y="175">5.3</text>
+      <text x="204" y="312">3</text>
+      <text x="204" y="330" class="dim">19 in</text>
+      <circle cx="277" cy="167" r="6" fill="#33ff33"/>
+      <text x="277" y="154">6.4</text>
+      <text x="277" y="312">4</text>
+      <text x="277" y="330" class="dim">26 in</text>
+      <circle cx="349" cy="150" r="4" fill="#1a8a1a"/>
+      <text x="349" y="137">7.3</text>
+      <text x="349" y="312">5</text>
+      <text x="349" y="330" class="dim">32 in</text>
+      <circle cx="421" cy="136" r="4" fill="#1a8a1a"/>
+      <text x="421" y="123">8.0</text>
+      <text x="421" y="312">6</text>
+      <text x="421" y="330" class="dim">39 in</text>
+      <circle cx="566" cy="113" r="6" fill="#33ff33"/>
+      <text x="566" y="100">9.2</text>
+      <text x="566" y="312">8</text>
+      <text x="566" y="330" class="dim">52 in</text>
+      <circle cx="710" cy="95" r="4" fill="#1a8a1a"/>
+      <text x="710" y="82">10.2</text>
+      <text x="710" y="312">10</text>
+      <text x="710" y="330" class="dim">64 in</text>
+      <text x="385" y="360">Number of in-phase half-waves, with total radiator length at 915 MHz</text>
+    </svg></div>
+    <p><small>Calculated for ideal, lossless, equally fed half-wave dipoles stacked end to end in free space at 915 MHz.</small></p>
+    <p><strong>Use it as a lie detector.</strong> Find the claimed gain, then read the length below it. A 10 dBi omni needs roughly
+       10 half-waves and more than 5 feet of radiator. Spacing the sections apart can gain a little more for the same length.
+       Feed losses pull real antennas below these figures.</p>
+    <p><strong>The half-waves must be in phase.</strong> In a plain straight wire, each half-wave section runs opposite to the one
+       next to it. Two of them cancel at the horizon, where a mesh needs signal. A collinear uses coils, stubs or crossed coax
+       sections to keep every half-wave in step.</p>
+    <p><strong>Gain comes from flattening the beam.</strong> The vertical beamwidth is about 78&deg; for one half-wave,
+       25&deg; for four and 10&deg; for ten. A high-gain omni on a tall site can pass over nodes close below it.
+       It also has to be mounted straight.</p>
+  </section>
+
+  <p class="intro">drmessano &middot; December 29, 2026</p>
+</body>
+</html>
